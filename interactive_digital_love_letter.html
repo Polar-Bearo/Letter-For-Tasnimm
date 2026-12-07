@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Digital Love Letter</title>
+  <!-- Social Link Preview (Open Graph & Twitter Card) -->
+  <meta property="og:title" content="A Private Keepsake for Tasnim ❤️" />
+  <meta property="og:description" content="Turn the dials to unseal your letter." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://placehold.co/1200x630/54142d/ffd6e5?text=A+Private+Love+Letter+for+Tasnim+%E2%99%A5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="A Private Keepsake for Tasnim ❤️" />
+  <meta name="twitter:description" content="Turn the dials to unseal your letter." />
+  <meta name="twitter:image" content="https://placehold.co/1200x630/54142d/ffd6e5?text=A+Private+Love+Letter+for+Tasnim+%E2%99%A5" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #1a060e;
+      --bg-mid: #3a0d1e;
+      --bg-rich: #54142d;
+      --rose-gold: #f8c8d8;
+      --accent-pink: #e11d48;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 20% 20%, #4e1229 0%, #2b0816 48%, #15030a 100%);
+      color: #fff1f5;
+      overflow-x: hidden;
+    }
+
+    .font-cursive {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-romantic {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Floating Bokeh Lights */
+    .bokeh-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bokeh {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 192, 213, 0.35) 0%, rgba(244, 63, 94, 0.08) 55%, transparent 75%);
+      filter: blur(4px);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-15vh) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Frosted Glass Card */
+    .glass-card {
+      background: rgba(46, 12, 26, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 205, 222, 0.18);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Envelope 3D Styling */
+    .envelope-wrapper {
+      perspective: 1200px;
+    }
+
+    .envelope-body {
+      position: relative;
+      background: linear-gradient(145deg, #8b1e3f 0%, #5e1129 60%, #420a1b 100%);
+      border: 1px solid rgba(255, 210, 226, 0.28);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54%;
+      background: linear-gradient(180deg, #a6264c 0%, #731632 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+      border-top: 1px solid rgba(255, 225, 235, 0.35);
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-pocket-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(130, 26, 58, 0.92) 0%, rgba(82, 14, 35, 0.96) 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      z-index: 1;
+    }
+
+    .envelope-pocket-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, rgba(122, 24, 54, 0.92) 0%, rgba(76, 12, 32, 0.96) 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      z-index: 1;
+    }
+
+    .envelope-pocket-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #4f0c21 0%, #7d1837 100%);
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+      z-index: 1;
+      border-bottom-left-radius: 1.5rem;
+      border-bottom-right-radius: 1.5rem;
+    }
+
+    /* Padlock Dial */
+    .dial-btn {
+      background: linear-gradient(180deg, #2b0915 0%, #4a1024 50%, #240711 100%);
+      border: 1px solid rgba(248, 200, 216, 0.45);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .dial-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Shake animation on wrong passcode */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(26, 6, 14, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(244, 63, 94, 0.45);
+      border-radius: 9999px;
+    }
+
+    /* Subtle pulse for active music bar */
+    @keyframes eqPulse {
+      0%, 100% { height: 25%; }
+      50% { height: 95%; }
+    }
+    .eq-bar {
+      animation: eqPulse 0.9s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-screen p-4 sm:p-6">
+  <!-- Ambient Floating Bokeh Particles -->
+  <div id="bokeh-container" class="bokeh-container"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-rose-950/90 border border-pink-300/30 text-pink-100 text-xs sm:text-sm shadow-2xl backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+    Saved!
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: SEALED ENVELOPE & 3-DIGIT COMBINATION PADLOCK      -->
+  <!-- ========================================================= -->
+  <section id="envelope-screen" class="relative z-10 w-full max-w-md mx-auto flex flex-col items-center justify-center my-auto transition-all duration-700">
+    <div class="text-center mb-5">
+      <p class="text-[11px] uppercase tracking-[0.28em] text-pink-200/75">A Private Keepsake</p>
+      <h1 class="font-cursive text-5xl sm:text-6xl text-pink-100 mt-1 drop-shadow">Hi, my love</h1>
+      <p class="font-serif-romantic italic text-base sm:text-lg text-pink-200/80 mt-1">Turn the dials to unseal your letter</p>
+    </div>
+
+    <div class="envelope-wrapper w-full">
+      <div id="envelope-card" class="envelope-body relative w-full h-72 sm:h-80 rounded-3xl overflow-hidden flex flex-col items-center justify-center p-6">
+        <div class="envelope-flap"></div>
+        <div class="envelope-pocket-left"></div>
+        <div class="envelope-pocket-right"></div>
+        <div class="envelope-pocket-bottom"></div>
+
+        <!-- 3-Digit Padlock Seal -->
+        <div id="lock-container" class="relative z-10 flex flex-col items-center mt-5">
+          <div id="padlock-shackle" class="w-14 h-8 border-4 border-pink-200/85 rounded-t-full border-b-0 -mb-1 transition-transform duration-500"></div>
+          <div class="px-4 py-3 rounded-2xl bg-[#2a0814]/95 border border-pink-200/40 shadow-2xl flex flex-col items-center gap-2">
+            <span class="text-[10px] uppercase tracking-[0.22em] font-semibold text-pink-200/90">Passcode ♥</span>
+            <div class="flex items-center gap-2.5">
+              <!-- Dial 0 -->
+              <div class="flex flex-col items-center gap-1">
+                <button type="button" onclick="stepDigit(0, 1)" aria-label="Increase first digit" class="w-11 h-5 rounded-md bg-white/10 hover:bg-white/20 text-pink-100 text-[10px] leading-none flex items-center justify-center transition active:scale-90">▲</button>
+                <div tabindex="0" onkeydown="handleDialKey(event, 0)" onclick="stepDigit(0, 1)" role="spinbutton" aria-label="First digit" class="dial-btn w-11 h-10 rounded-xl text-lg font-semibold text-pink-100 flex items-center justify-center cursor-pointer select-none focus:outline-none focus:border-amber-300">
+                  <span id="digit-0">0</span>
+                </div>
+                <button type="button" onclick="stepDigit(0, -1)" aria-label="Decrease first digit" class="w-11 h-5 rounded-md bg-white/10 hover:bg-white/20 text-pink-100 text-[10px] leading-none flex items-center justify-center transition active:scale-90">▼</button>
+              </div>
+
+              <!-- Dial 1 -->
+              <div class="flex flex-col items-center gap-1">
+                <button type="button" onclick="stepDigit(1, 1)" aria-label="Increase second digit" class="w-11 h-5 rounded-md bg-white/10 hover:bg-white/20 text-pink-100 text-[10px] leading-none flex items-center justify-center transition active:scale-90">▲</button>
+                <div tabindex="0" onkeydown="handleDialKey(event, 1)" onclick="stepDigit(1, 1)" role="spinbutton" aria-label="Second digit" class="dial-btn w-11 h-10 rounded-xl text-lg font-semibold text-pink-100 flex items-center justify-center cursor-pointer select-none focus:outline-none focus:border-amber-300">
+                  <span id="digit-1">0</span>
+                </div>
+                <button type="button" onclick="stepDigit(1, -1)" aria-label="Decrease second digit" class="w-11 h-5 rounded-md bg-white/10 hover:bg-white/20 text-pink-100 text-[10px] leading-none flex items-center justify-center transition active:scale-90">▼</button>
+              </div>
+
+              <!-- Dial 2 -->
+              <div class="flex flex-col items-center gap-1">
+                <button type="button" onclick="stepDigit(2, 1)" aria-label="Increase third digit" class="w-11 h-5 rounded-md bg-white/10 hover:bg-white/20 text-pink-100 text-[10px] leading-none flex items-center justify-center transition active:scale-90">▲</button>
+                <div tabindex="0" onkeydown="handleDialKey(event, 2)" onclick="stepDigit(2, 1)" role="spinbutton" aria-label="Third digit" class="dial-btn w-11 h-10 rounded-xl text-lg font-semibold text-pink-100 flex items-center justify-center cursor-pointer select-none focus:outline-none focus:border-amber-300">
+                  <span id="digit-2">0</span>
+                </div>
+                <button type="button" onclick="stepDigit(2, -1)" aria-label="Decrease third digit" class="w-11 h-5 rounded-md bg-white/10 hover:bg-white/20 text-pink-100 text-[10px] leading-none flex items-center justify-center transition active:scale-90">▼</button>
+              </div>
+            </div>
+
+            <button type="button" onclick="tryUnlock()" class="w-full py-2 px-4 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-amber-950 text-xs font-bold tracking-wide shadow-lg transition active:scale-95">
+              Unlock Heart ❤️
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-xs text-pink-200/65 mt-4">
+      Hint: <span id="hint-code" class="font-semibold text-pink-100">5 - 0 - 5</span>
+    </p>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: UNLOCKED 4-CHAPTER INTERACTIVE EXPERIENCE         -->
+  <!-- ========================================================= -->
+  <main id="main-experience" class="hidden relative z-10 w-full max-w-4xl mx-auto flex flex-col justify-between min-h-[88vh] transition-all duration-700">
+    <!-- Top Header Controls -->
+    <header class="w-full flex flex-wrap items-center justify-between gap-3 mb-5">
+      <button type="button" onclick="sealEnvelope()" class="px-3.5 py-2 rounded-full glass-card text-xs font-medium text-pink-100 hover:bg-rose-900/60 transition flex items-center gap-2">
+        <span>🔒</span>
+        <span>Seal Envelope</span>
+      </button>
+
+      <!-- Chapter Dots -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="goToChapter(0)" id="dot-0" aria-label="Chapter 1" class="h-2 w-7 rounded-full bg-rose-400 transition-all duration-300"></button>
+        <button type="button" onclick="goToChapter(1)" id="dot-1" aria-label="Chapter 2" class="h-2 w-2 rounded-full bg-pink-200/35 hover:bg-pink-200/60 transition-all duration-300"></button>
+        <button type="button" onclick="goToChapter(2)" id="dot-2" aria-label="Chapter 3" class="h-2 w-2 rounded-full bg-pink-200/35 hover:bg-pink-200/60 transition-all duration-300"></button>
+        <button type="button" onclick="goToChapter(3)" id="dot-3" aria-label="Chapter 4" class="h-2 w-2 rounded-full bg-pink-200/35 hover:bg-pink-200/60 transition-all duration-300"></button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="togglePlayMusic()" id="top-music-btn" class="px-3.5 py-2 rounded-full glass-card text-xs font-medium text-pink-100 hover:bg-rose-900/60 transition flex items-center gap-1.5">
+          <span id="top-music-icon">🎵</span>
+          <span id="top-music-label">Play Music</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Active Chapter Stage -->
+    <div class="w-full my-auto">
+      <!-- CHAPTER 1: PERSONAL LOVE LETTER -->
+      <section id="chapter-0" class="chapter-panel glass-card rounded-3xl p-6 sm:p-10 md:p-12 max-w-2xl mx-auto transition-all duration-500">
+        <div class="flex items-center justify-between border-b border-pink-200/15 pb-4 mb-6">
+          <h2 id="letter-salutation" class="font-cursive text-4xl sm:text-5xl text-pink-100">Dearest My Love,</h2>
+          <span class="text-rose-300/80 text-xl">❦</span>
+        </div>
+
+        <div id="letter-body" class="font-serif-romantic text-lg sm:text-xl leading-relaxed text-pink-50/95 space-y-4 whitespace-pre-line">
+I was thinking about you and couldn't stop myself from writing this down. Sometimes it still amazes me how lucky I am to have you in my life. Every little thing you do, from the way you laugh at my dumb jokes to how happy you sound when you talk about the most random things, makes my days so much brighter.
+
+Thank you for being my favorite part of every single day. You bring so much love and joy into my world. I love you more than words can offer, and I cannot wait until I finally get to meet you in person.
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-pink-200/15 text-right">
+          <p class="font-cursive text-3xl sm:text-4xl text-pink-200">Yours always,</p>
+          <p id="letter-signature" class="font-cursive text-3xl sm:text-4xl text-pink-100 mt-1">Ariq</p>
+        </div>
+      </section>
+
+      <!-- CHAPTER 2: OUR SONGS & MINI PLAYER -->
+      <section id="chapter-1" class="chapter-panel hidden max-w-4xl mx-auto transition-all duration-500">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+          <!-- Left: Tracklist Card -->
+          <div class="md:col-span-7 glass-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-cursive text-4xl text-pink-100">Our songs</h2>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-pink-200/80">Tap to listen</span>
+              </div>
+
+              <div id="song-list" class="space-y-2.5">
+                <!-- Populated dynamically by JavaScript -->
+              </div>
+            </div>
+
+            <p class="text-xs text-pink-200/65 mt-5 pt-3 border-t border-white/10">
+              Every melody here reminds me of a moment with you.
+            </p>
+          </div>
+
+          <!-- Right: Now Playing Card -->
+          <div class="md:col-span-5 glass-card rounded-3xl p-6 flex flex-col items-center justify-between text-center">
+            <!-- Vinyl / Album Art -->
+            <div class="relative w-40 h-40 sm:w-44 sm:h-44 rounded-2xl overflow-hidden shadow-2xl border border-white/20 mb-4 group">
+              <img id="player-cover" src="https://placehold.co/400x400/6e1b37/ffd6e5?text=Chaandni+%26+Saazishein" alt="Album Cover" onerror="this.src='https://placehold.co/400x400/7a1c3c/ffd6e5?text=Our+Melody'" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+              <div id="visualizer-bars" class="hidden absolute bottom-3 right-3 flex items-end gap-1 h-5 px-2 py-1 rounded-lg bg-black/50 backdrop-blur-sm">
+                <span class="eq-bar w-1 bg-rose-400 rounded-full" style="animation-delay: 0s"></span>
+                <span class="eq-bar w-1 bg-pink-300 rounded-full" style="animation-delay: 0.2s"></span>
+                <span class="eq-bar w-1 bg-rose-500 rounded-full" style="animation-delay: 0.4s"></span>
+                <span class="eq-bar w-1 bg-pink-200 rounded-full" style="animation-delay: 0.1s"></span>
+              </div>
+            </div>
+
+            <div class="w-full">
+              <h3 id="player-title" class="text-lg font-semibold text-white truncate">Chaandni and Saazishein</h3>
+              <p id="player-artist" class="text-xs text-pink-200/80 mt-0.5 truncate">Sufr</p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full my-4">
+              <div onclick="seekProgress(event)" class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden cursor-pointer">
+                <div id="player-progress" class="h-full bg-gradient-to-r from-rose-400 to-pink-200 rounded-full transition-all duration-200" style="width: 32%"></div>
+              </div>
+              <div class="flex justify-between text-[10px] text-pink-200/65 mt-1.5">
+                <span id="player-time-current">1:08</span>
+                <span id="player-time-total">3:24</span>
+              </div>
+            </div>
+
+            <!-- Playback Controls -->
+            <div class="flex items-center justify-center gap-5">
+              <button type="button" onclick="prevSong()" aria-label="Previous song" class="p-2.5 rounded-full text-pink-100/80 hover:text-white hover:bg-white/10 transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+              </button>
+
+              <button type="button" onclick="togglePlayMusic()" id="main-play-btn" aria-label="Play or pause" class="w-13 h-13 p-3.5 rounded-full bg-rose-500 hover:bg-rose-400 text-white shadow-lg shadow-rose-950/60 transition transform active:scale-95 flex items-center justify-center">
+                <svg id="play-icon-svg" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+
+              <button type="button" onclick="nextSong()" aria-label="Next song" class="p-2.5 rounded-full text-pink-100/80 hover:text-white hover:bg-white/10 transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3: SPECIAL DATE CALENDAR & LIVE COUNTER -->
+      <section id="chapter-2" class="chapter-panel hidden max-w-4xl mx-auto transition-all duration-500">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+          <!-- Left: Highlighted Mini Calendar -->
+          <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div class="text-center mb-4">
+              <p class="text-[11px] uppercase tracking-[0.25em] text-pink-200/70">Where It All Began</p>
+              <h2 id="calendar-month-year" class="font-cursive text-4xl text-pink-100 mt-1">January 2025</h2>
+            </div>
+
+            <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] text-pink-200/60 font-medium mb-2">
+              <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+            </div>
+
+            <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 text-center text-xs">
+              <!-- Populated dynamically by JavaScript -->
+            </div>
+
+            <p id="special-date-caption" class="text-center text-xs text-pink-200/75 mt-5 pt-3 border-t border-white/10">
+              The day my favorite chapter started ❤️
+            </p>
+          </div>
+
+          <!-- Right: Live Together For Counter -->
+          <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between text-center">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.25em] text-pink-200/70">Counting Every Second</p>
+              <h2 class="font-cursive text-4xl sm:text-5xl text-pink-100 mt-1">Together for</h2>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3.5 my-5">
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                <div id="count-days" class="text-3xl sm:text-4xl font-semibold text-white">0</div>
+                <div class="text-xs text-pink-200/75 mt-1">Days</div>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                <div id="count-hours" class="text-3xl sm:text-4xl font-semibold text-white">0</div>
+                <div class="text-xs text-pink-200/75 mt-1">Hours</div>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                <div id="count-minutes" class="text-3xl sm:text-4xl font-semibold text-white">0</div>
+                <div class="text-xs text-pink-200/75 mt-1">Minutes</div>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                <div id="count-seconds" class="text-3xl sm:text-4xl font-semibold text-white">0</div>
+                <div class="text-xs text-pink-200/75 mt-1">Seconds</div>
+              </div>
+            </div>
+
+            <p id="together-since-label" class="text-xs text-pink-200/75 pt-3 border-t border-white/10">
+              Since Dec 4, 2026 at 1:02 AM — and still counting ❤️
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4: ENDING PAGE -->
+      <section id="chapter-3" class="chapter-panel hidden max-w-2xl mx-auto transition-all duration-500">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 md:p-14 text-center flex flex-col items-center justify-center min-h-[340px]">
+          <span class="text-2xl text-rose-300/85 mb-3">♥</span>
+          <h2 id="ending-message" class="font-cursive text-5xl sm:text-6xl md:text-7xl text-pink-100 drop-shadow-md leading-tight">
+            I love you, Tasnim
+          </h2>
+          <p class="font-serif-romantic italic text-lg sm:text-xl text-pink-200/85 mt-5 max-w-md">
+            Today, tomorrow, and every moment in between.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-8">
+            <button type="button" onclick="goToChapter(0)" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-medium text-pink-100 transition">
+              Read Letter Again
+            </button>
+            <button type="button" onclick="sealEnvelope()" class="px-4 py-2.5 rounded-full bg-rose-500/85 hover:bg-rose-500 text-xs font-medium text-white shadow-md transition">
+              Seal Envelope 🔒
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Chapter Navigation Bar -->
+    <footer class="w-full flex items-center justify-center gap-3 mt-6">
+      <button type="button" onclick="prevChapter()" id="prev-chapter-btn" class="px-4 py-2.5 rounded-full glass-card text-xs font-medium text-pink-100 hover:bg-rose-900/60 disabled:opacity-40 transition">
+        ‹ Prev
+      </button>
+
+      <div class="px-4 py-2 rounded-full glass-card text-xs text-pink-200/90 flex items-center gap-2">
+        <span id="chapter-counter" class="font-semibold text-white">1 / 4</span>
+        <span class="text-pink-300/40">•</span>
+        <span id="chapter-label">Love Letter</span>
+      </div>
+
+      <button type="button" onclick="nextChapter()" id="next-chapter-btn" class="px-5 py-2.5 rounded-full bg-rose-500 hover:bg-rose-400 text-white text-xs font-semibold shadow-lg transition">
+        Next ›
+      </button>
+    </footer>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- CUSTOMIZE SLIDE-OVER DRAWER                               -->
+  <!-- ========================================================= -->
+  <div id="customize-backdrop" onclick="closeCustomize()" class="fixed inset-0 bg-black/65 backdrop-blur-sm z-40 hidden opacity-0 transition-opacity duration-300"></div>
+
+  <aside id="customize-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#220812] border-l border-pink-200/20 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="p-5 border-b border-pink-200/15 flex items-center justify-between">
+      <div>
+        <h3 class="font-cursive text-3xl text-pink-100">Customize Keepsake</h3>
+        <p class="text-xs text-pink-200/65">Personalize names, songs & special date</p>
+      </div>
+      <button type="button" onclick="closeCustomize()" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 text-pink-100 flex items-center justify-center text-lg">
+        ✕
+      </button>
+    </div>
+
+    <div class="p-5 overflow-y-auto space-y-5 flex-1 text-xs">
+      <!-- Names & Passcode -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-pink-200/80 mb-1">Recipient Name</label>
+          <input id="input-recipient" type="text" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-rose-400" />
+        </div>
+        <div>
+          <label class="block text-pink-200/80 mb-1">Your Name</label>
+          <input id="input-sender" type="text" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-rose-400" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-pink-200/80 mb-1">3-Digit Passcode</label>
+          <input id="input-passcode" type="text" maxlength="3" pattern="[0-9]{3}" placeholder="505" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-rose-400" />
+        </div>
+        <div>
+          <label class="block text-pink-200/80 mb-1">Special Date & Time</label>
+          <input id="input-date" type="datetime-local" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-rose-400" />
+        </div>
+      </div>
+
+      <!-- Love Letter Text -->
+      <div>
+        <label class="block text-pink-200/80 mb-1">Love Letter Message</label>
+        <textarea id="input-letter" rows="5" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white leading-relaxed focus:outline-none focus:border-rose-400"></textarea>
+      </div>
+
+      <!-- Songs Customization -->
+      <div>
+        <label class="block text-pink-200/80 mb-2">Our Playlist Songs</label>
+        <div id="custom-songs-fields" class="space-y-2.5">
+          <!-- Populated dynamically -->
+        </div>
+        <p class="text-[11px] text-pink-200/60 mt-2">
+          Tip: Songs automatically search for real 30s audio previews online, or you can paste a direct MP3/audio link.
+        </p>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-pink-200/15 bg-[#19050d]">
+      <button type="button" onclick="saveCustomizations()" class="w-full py-3 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-400 hover:to-pink-500 text-white font-semibold text-sm shadow-lg transition">
+        Apply & Save Changes
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC (COMPLETELY SELF-CONTAINED)             -->
+  <!-- ========================================================= -->
+  <script>
+    const state = {
+      passcode: ['5', '0', '5'],
+      enteredDigits: [0, 0, 0],
+      currentChapter: 0,
+      chapterNames: ['Love Letter', 'Our Songs', 'Our Days', 'For You'],
+      recipient: 'Tasnim',
+      sender: 'Ariq',
+      endingText: 'I love you, Tasnim',
+      specialDate: '2026-12-04T01:02',
+      letterText: `I was thinking about you and couldn't stop myself from writing this down. Sometimes it still amazes me how lucky I am to have you in my life. Every little thing you do, from the way you laugh at my dumb jokes to how happy you sound when you talk about the most random things, makes my days so much brighter.
+
+Thank you for being my favorite part of every single day. You bring so much love and joy into my world. I love you more than words can offer, and I cannot wait until I finally get to meet you in person.`,
+      currentSongIndex: 0,
+      isPlaying: false,
+      progressPercent: 32,
+      songs: [
+        {
+          title: 'Friends',
+          artist: 'Chase Atlantic',
+          cover: 'https://placehold.co/400x400/57162e/ffd6e5?text=Friends',
+          duration: '3:50',
+          notes: [293.66, 349.23, 440.00, 523.25, 440.00, 349.23]
+        },
+        {
+          title: 'Die For You',
+          artist: 'The Weeknd',
+          cover: 'https://placehold.co/400x400/751d3d/ffe4ef?text=Die+For+You',
+          duration: '4:20',
+          notes: [329.63, 392.00, 493.88, 587.33, 493.88, 392.00]
+        },
+        {
+          title: 'Call Out My Name',
+          artist: 'The Weeknd',
+          cover: 'https://placehold.co/400x400/611833/fff0f6?text=Call+Out+My+Name',
+          duration: '3:48',
+          notes: [246.94, 329.63, 369.99, 493.88, 369.99, 329.63]
+        },
+        {
+          title: 'R U Mine?',
+          artist: 'Arctic Monkeys',
+          cover: 'https://placehold.co/400x400/4d1228/ffd6e5?text=R+U+Mine%3F',
+          duration: '3:22',
+          notes: [220.00, 261.63, 329.63, 392.00, 329.63, 261.63]
+        },
+        {
+          title: 'I Wanna Be Yours',
+          artist: 'Arctic Monkeys',
+          cover: 'https://placehold.co/400x400/681a37/ffe4ef?text=I+Wanna+Be+Yours',
+          duration: '3:04',
+          notes: [261.63, 349.23, 440.00, 523.25, 440.00, 349.23]
+        },
+        {
+          title: "60's Love",
+          artist: 'Level Five',
+          cover: "https://placehold.co/400x400/5a1730/ffd6e5?text=60's+Love",
+          duration: '5:23',
+          notes: [293.66, 392.00, 493.88, 587.33, 493.88, 392.00]
+        },
+        {
+          title: 'Tumi',
+          artist: 'Level Five',
+          cover: 'https://placehold.co/400x400/721c3c/fff0f6?text=Tumi',
+          duration: '3:56',
+          notes: [246.94, 329.63, 392.00, 493.88, 392.00, 329.63]
+        },
+        {
+          title: 'chaandni - With Abhijay Sharma',
+          artist: 'sufr, Abhijay Sharma, Adil',
+          cover: 'https://placehold.co/400x400/7d2042/ffd6e5?text=chaandni',
+          duration: '3:19',
+          notes: [261.63, 329.63, 440.00, 523.25, 440.00, 329.63]
+        },
+        {
+          title: 'saazishein',
+          artist: 'sufr',
+          cover: 'https://placehold.co/400x400/4b1127/ffe4ef?text=saazishein',
+          duration: '2:57',
+          notes: [220.00, 293.66, 369.99, 440.00, 369.99, 293.66]
+        }
+      ]
+    };
+
+    // Web Audio API Ambient Music Box Synthesizer + Real Audio Preview Element
+    let audioCtx = null;
+    let melodyTimer = null;
+    let progressTimer = null;
+    let noteStep = 0;
+    const audioPlayer = new Audio();
+    audioPlayer.crossOrigin = 'anonymous';
+    const previewCache = new Map();
+    const coverCache = new Map();
+
+    function buildStyledCoverSvg(title, artist, accentA = '#8b1e3f', accentB = '#2b0915') {
+      const safeTitle = escapeHtml(title || 'Our Song').slice(0, 26);
+      const safeArtist = escapeHtml(artist || '').slice(0, 28);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${accentA}"/>
+            <stop offset="100%" stop-color="${accentB}"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="400" rx="28" fill="url(#bg)"/>
+        <circle cx="200" cy="155" r="68" fill="rgba(255,255,255,0.08)" stroke="rgba(255,210,226,0.32)" stroke-width="2"/>
+        <circle cx="200" cy="155" r="18" fill="rgba(255,210,226,0.28)"/>
+        <text x="200" y="275" text-anchor="middle" fill="#fff1f5" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="700">${safeTitle}</text>
+        <text x="200" y="308" text-anchor="middle" fill="rgba(255,210,226,0.8)" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="15">${safeArtist}</text>
+      </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    function getSongCoverUrl(song) {
+      const cleanTitle = String(song.title || '').split(' - ')[0].trim();
+      const cleanArtist = String(song.artist || '').split(',')[0].trim();
+      const cacheKey = `${cleanTitle.toLowerCase()}::${cleanArtist.toLowerCase()}`;
+      if (coverCache.has(cacheKey)) {
+        return coverCache.get(cacheKey);
+      }
+      return song.cover || buildStyledCoverSvg(song.title, song.artist);
+    }
+
+    async function hydrateTrackMetadata(song) {
+      const cleanTitle = String(song.title || '').split(' - ')[0].trim();
+      const cleanArtist = String(song.artist || '').split(',')[0].trim();
+      const cacheKey = `${cleanTitle.toLowerCase()}::${cleanArtist.toLowerCase()}`;
+
+      if (previewCache.has(cacheKey) && coverCache.has(cacheKey)) {
+        return {
+          previewUrl: previewCache.get(cacheKey),
+          coverUrl: coverCache.get(cacheKey)
+        };
+      }
+
+      try {
+        const query = encodeURIComponent(`${cleanTitle} ${cleanArtist}`);
+        const res = await fetch(`https://itunes.apple.com/search?term=${query}&media=music&entity=song&limit=5`);
+        if (!res.ok) {
+          if (!previewCache.has(cacheKey)) previewCache.set(cacheKey, null);
+          if (!coverCache.has(cacheKey)) coverCache.set(cacheKey, song.cover || buildStyledCoverSvg(song.title, song.artist));
+          return { previewUrl: previewCache.get(cacheKey), coverUrl: coverCache.get(cacheKey) };
+        }
+
+        const data = await res.json();
+        const results = data.results || [];
+        const matchWithPreview = results.find(item => item.previewUrl) || results[0];
+
+        const previewUrl = matchWithPreview && matchWithPreview.previewUrl ? matchWithPreview.previewUrl : null;
+        let coverUrl = song.cover || buildStyledCoverSvg(song.title, song.artist);
+
+        if (matchWithPreview && matchWithPreview.artworkUrl100) {
+          coverUrl = matchWithPreview.artworkUrl100.replace(/\/\d+x\d+bb\.(jpg|png|webp)$/i, '/600x600bb.$1');
+          song.cover = coverUrl;
+        }
+
+        previewCache.set(cacheKey, previewUrl);
+        coverCache.set(cacheKey, coverUrl);
+        return { previewUrl, coverUrl };
+      } catch (err) {
+        const fallbackCover = song.cover || buildStyledCoverSvg(song.title, song.artist);
+        if (!previewCache.has(cacheKey)) previewCache.set(cacheKey, null);
+        if (!coverCache.has(cacheKey)) coverCache.set(cacheKey, fallbackCover);
+        return { previewUrl: previewCache.get(cacheKey), coverUrl: coverCache.get(cacheKey) };
+      }
+    }
+
+    async function hydrateAllSongCovers() {
+      await Promise.all(state.songs.map(song => hydrateTrackMetadata(song)));
+      renderSongs();
+    }
+
+    function initBokeh() {
+      const container = document.getElementById('bokeh-container');
+      for (let i = 0; i < 24; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'bokeh';
+        const size = Math.floor(Math.random() * 65) + 18;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.animationDuration = `${Math.random() * 14 + 12}s`;
+        dot.style.animationDelay = `${Math.random() * -18}s`;
+        container.appendChild(dot);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    // Padlock & Envelope Controls
+    function stepDigit(index, delta) {
+      state.enteredDigits[index] = (state.enteredDigits[index] + delta + 10) % 10;
+      document.getElementById(`digit-${index}`).textContent = state.enteredDigits[index];
+    }
+
+    function cycleDigit(index) {
+      stepDigit(index, 1);
+    }
+
+    function handleDialKey(event, index) {
+      if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        stepDigit(index, 1);
+      } else if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        stepDigit(index, -1);
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        tryUnlock();
+      }
+    }
+
+    function tryUnlock() {
+      const entered = state.enteredDigits.map(String);
+      const isMatch = entered.every((d, idx) => d === state.passcode[idx]);
+
+      if (isMatch) {
+        document.getElementById('padlock-shackle').style.transform = 'translateY(-8px) rotate(-12deg)';
+        document.getElementById('envelope-card').classList.add('envelope-open');
+        setTimeout(() => {
+          document.getElementById('envelope-screen').classList.add('hidden');
+          document.getElementById('main-experience').classList.remove('hidden');
+          renderAll();
+        }, 750);
+      } else {
+        const lockBox = document.getElementById('lock-container');
+        lockBox.classList.remove('shake');
+        void lockBox.offsetWidth;
+        lockBox.classList.add('shake');
+        showToast(`Wrong code — try ${state.passcode.join(' - ')}`);
+      }
+    }
+
+    function sealEnvelope() {
+      stopAllMusic();
+      const envScreen = document.getElementById('envelope-screen');
+      if (envScreen) {
+        document.getElementById('main-experience').classList.add('hidden');
+        envScreen.classList.remove('hidden');
+        document.getElementById('envelope-card')?.classList.remove('envelope-open');
+        const shackle = document.getElementById('padlock-shackle');
+        if (shackle) shackle.style.transform = '';
+      } else {
+        goToChapter(0);
+        showToast('Returned to the beginning ♥');
+      }
+      state.enteredDigits = [0, 0, 0];
+      [0, 1, 2].forEach(i => {
+        const digitEl = document.getElementById(`digit-${i}`);
+        if (digitEl) digitEl.textContent = '0';
+      });
+    }
+
+    // Chapter Navigation
+    function goToChapter(index) {
+      state.currentChapter = index;
+      document.querySelectorAll('.chapter-panel').forEach((el, idx) => {
+        if (idx === index) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      [0, 1, 2, 3].forEach(idx => {
+        const dot = document.getElementById(`dot-${idx}`);
+        if (idx === index) {
+          dot.className = 'h-2 w-7 rounded-full bg-rose-400 transition-all duration-300';
+        } else {
+          dot.className = 'h-2 w-2 rounded-full bg-pink-200/35 hover:bg-pink-200/60 transition-all duration-300';
+        }
+      });
+
+      document.getElementById('chapter-counter').textContent = `${index + 1} / 4`;
+      document.getElementById('chapter-label').textContent = state.chapterNames[index];
+      document.getElementById('prev-chapter-btn').disabled = index === 0;
+      document.getElementById('next-chapter-btn').textContent = index === 3 ? 'Start Over ♥' : 'Next ›';
+    }
+
+    function prevChapter() {
+      if (state.currentChapter > 0) {
+        goToChapter(state.currentChapter - 1);
+      }
+    }
+
+    function nextChapter() {
+      if (state.currentChapter < 3) {
+        goToChapter(state.currentChapter + 1);
+      } else {
+        goToChapter(0);
+      }
+    }
+
+    // Songs & Ambient Audio Engine
+    function renderSongs() {
+      const listEl = document.getElementById('song-list');
+      listEl.innerHTML = '';
+
+      state.songs.forEach((song, idx) => {
+        const active = idx === state.currentSongIndex;
+        const coverSrc = getSongCoverUrl(song);
+        const fallbackSrc = buildStyledCoverSvg(song.title, song.artist);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectSong(idx, true);
+        btn.className = `w-full text-left px-3.5 py-2.5 rounded-2xl border transition flex items-center justify-between gap-3 ${
+          active
+            ? 'bg-rose-500/25 border-pink-300/45 shadow-md'
+            : 'bg-white/5 border-white/5 hover:bg-white/10'
+        }`;
+
+        btn.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(song.title)} cover" onerror="this.onerror=null;this.src='${escapeHtml(fallbackSrc)}';" class="w-10 h-10 rounded-xl object-cover border border-white/15 shrink-0 shadow-sm" />
+            <div class="min-w-0">
+              <div class="text-sm font-medium text-white truncate flex items-center gap-1.5">
+                <span class="truncate">${escapeHtml(song.title)}</span>
+                ${active && state.isPlaying ? '<span class="text-rose-300 text-xs shrink-0">♪</span>' : ''}
+              </div>
+              <div class="text-[11px] text-pink-200/70 truncate">${escapeHtml(song.artist)}</div>
+            </div>
+          </div>
+          <span class="text-[11px] text-pink-200/80 shrink-0">${active && state.isPlaying ? 'Playing' : 'Play'}</span>
+        `;
+        listEl.appendChild(btn);
+      });
+
+      const currentSong = state.songs[state.currentSongIndex];
+      const currentCover = getSongCoverUrl(currentSong);
+      const currentFallback = buildStyledCoverSvg(currentSong.title, currentSong.artist);
+      const playerCoverEl = document.getElementById('player-cover');
+      playerCoverEl.onerror = () => {
+        playerCoverEl.onerror = null;
+        playerCoverEl.src = currentFallback;
+      };
+      playerCoverEl.src = currentCover;
+      document.getElementById('player-title').textContent = currentSong.title;
+      document.getElementById('player-artist').textContent = currentSong.artist;
+      document.getElementById('player-time-total').textContent = currentSong.duration || '3:24';
+      updatePlayButtonsUI();
+    }
+
+    function selectSong(index, autoPlay = true) {
+      state.currentSongIndex = index;
+      state.progressPercent = 0;
+      noteStep = 0;
+      renderSongs();
+      if (autoPlay) {
+        startPlaybackForCurrentSong();
+      } else {
+        stopAllMusic();
+      }
+    }
+
+    function prevSong() {
+      const nextIdx = (state.currentSongIndex - 1 + state.songs.length) % state.songs.length;
+      selectSong(nextIdx, state.isPlaying);
+    }
+
+    function nextSong() {
+      const nextIdx = (state.currentSongIndex + 1) % state.songs.length;
+      selectSong(nextIdx, state.isPlaying);
+    }
+
+    function seekProgress(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      state.progressPercent = Math.round(ratio * 100);
+      document.getElementById('player-progress').style.width = `${state.progressPercent}%`;
+
+      if (!audioPlayer.paused && audioPlayer.duration && !isNaN(audioPlayer.duration)) {
+        audioPlayer.currentTime = ratio * audioPlayer.duration;
+      }
+    }
+
+    function playGentleNote(freq) {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.06, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 1.4);
+      } catch (err) {
+        // Ignore audio restrictions if blocked
+      }
+    }
+
+    function startSynthMusic() {
+      stopSynthOnly();
+      state.isPlaying = true;
+      updatePlayButtonsUI();
+      renderSongs();
+
+      const triggerNote = () => {
+        const song = state.songs[state.currentSongIndex];
+        const notes = song.notes || [261.63, 329.63, 392.00, 493.88];
+        playGentleNote(notes[noteStep % notes.length]);
+        noteStep++;
+      };
+
+      triggerNote();
+      melodyTimer = setInterval(triggerNote, 950);
+
+      progressTimer = setInterval(() => {
+        state.progressPercent = state.progressPercent >= 100 ? 0 : state.progressPercent + 1;
+        document.getElementById('player-progress').style.width = `${state.progressPercent}%`;
+        const secs = Math.floor((state.progressPercent / 100) * 204);
+        const mins = Math.floor(secs / 60);
+        const rem = String(secs % 60).padStart(2, '0');
+        document.getElementById('player-time-current').textContent = `${mins}:${rem}`;
+      }, 1000);
+    }
+
+    function stopSynthOnly() {
+      if (melodyTimer) clearInterval(melodyTimer);
+      if (progressTimer) clearInterval(progressTimer);
+      melodyTimer = null;
+      progressTimer = null;
+    }
+
+    function stopSynthMusic() {
+      stopAllMusic();
+    }
+
+    function stopAllMusic() {
+      state.isPlaying = false;
+      stopSynthOnly();
+      try {
+        audioPlayer.pause();
+      } catch (err) {
+        // Ignore pause errors
+      }
+      updatePlayButtonsUI();
+      renderSongs();
+    }
+
+    async function resolveTrackAudioUrl(song) {
+      if (song.audioUrl && song.audioUrl.trim()) {
+        return song.audioUrl.trim();
+      }
+      const meta = await hydrateTrackMetadata(song);
+      return meta.previewUrl;
+    }
+
+    function formatSeconds(totalSec) {
+      const safe = Math.max(0, Math.floor(Number(totalSec) || 0));
+      const mins = Math.floor(safe / 60);
+      const rem = String(safe % 60).padStart(2, '0');
+      return `${mins}:${rem}`;
+    }
+
+    async function startPlaybackForCurrentSong() {
+      const song = state.songs[state.currentSongIndex];
+      state.isPlaying = true;
+      stopSynthOnly();
+      updatePlayButtonsUI();
+      renderSongs();
+
+      const audioUrl = await resolveTrackAudioUrl(song);
+      renderSongs();
+      if (!state.isPlaying || state.songs[state.currentSongIndex] !== song) {
+        return;
+      }
+
+      if (audioUrl) {
+        try {
+          audioPlayer.src = audioUrl;
+          await audioPlayer.play();
+          showToast(`Playing preview: ${song.title}`);
+          return;
+        } catch (err) {
+          // Fall back to gentle melody synth if streaming is blocked
+        }
+      }
+
+      showToast(`Playing gentle melody for: ${song.title}`);
+      startSynthMusic();
+    }
+
+    audioPlayer.addEventListener('timeupdate', () => {
+      if (!state.isPlaying || audioPlayer.paused) return;
+      if (audioPlayer.duration && !isNaN(audioPlayer.duration) && audioPlayer.duration > 0) {
+        state.progressPercent = Math.min(100, Math.round((audioPlayer.currentTime / audioPlayer.duration) * 100));
+        document.getElementById('player-progress').style.width = `${state.progressPercent}%`;
+        document.getElementById('player-time-current').textContent = formatSeconds(audioPlayer.currentTime);
+        document.getElementById('player-time-total').textContent = formatSeconds(audioPlayer.duration);
+      }
+    });
+
+    audioPlayer.addEventListener('ended', () => {
+      if (state.isPlaying) {
+        nextSong();
+      }
+    });
+
+    function togglePlayMusic() {
+      if (state.isPlaying) {
+        stopAllMusic();
+      } else {
+        startPlaybackForCurrentSong();
+      }
+    }
+
+    function updatePlayButtonsUI() {
+      const topLabel = document.getElementById('top-music-label');
+      const playSvg = document.getElementById('play-icon-svg');
+      const bars = document.getElementById('visualizer-bars');
+
+      if (state.isPlaying) {
+        topLabel.textContent = 'Pause Music';
+        playSvg.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+        bars.classList.remove('hidden');
+      } else {
+        topLabel.textContent = 'Play Music';
+        playSvg.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        bars.classList.add('hidden');
+      }
+    }
+
+    // Calendar & Milestone Counter
+    function parseSpecialDateTime(dateStr) {
+      const [datePart, timePart = '01:02'] = String(dateStr || '2026-12-04T01:02').split('T');
+      const [year, monthOneBased, day] = datePart.split('-').map(Number);
+      const [hour, minute] = timePart.split(':').map(Number);
+      return new Date(
+        year || 2026,
+        (monthOneBased || 12) - 1,
+        day || 4,
+        isNaN(hour) ? 1 : hour,
+        isNaN(minute) ? 2 : minute,
+        0
+      );
+    }
+
+    function renderCalendar() {
+      const dateObj = parseSpecialDateTime(state.specialDate);
+      const year = dateObj.getFullYear();
+      const month = dateObj.getMonth();
+      const day = dateObj.getDate();
+
+      const monthName = dateObj.toLocaleString('en-US', { month: 'long' });
+      document.getElementById('calendar-month-year').textContent = `${monthName} ${year}`;
+
+      const firstDayOfWeek = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < firstDayOfWeek; i++) {
+        const empty = document.createElement('div');
+        grid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cell = document.createElement('div');
+        const isSpecial = d === day;
+        cell.className = isSpecial
+          ? 'w-8 h-8 mx-auto rounded-full bg-rose-500 text-white font-semibold flex items-center justify-center shadow-lg shadow-rose-600/40 ring-2 ring-pink-200/80'
+          : 'w-8 h-8 mx-auto rounded-full text-pink-100/75 flex items-center justify-center';
+        cell.textContent = d;
+        grid.appendChild(cell);
+      }
+
+      const formattedDate = dateObj.toLocaleString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit'
+      });
+      const labelEl = document.getElementById('together-since-label');
+      if (labelEl) {
+        labelEl.textContent = `Since ${formattedDate} — and still counting ❤️`;
+      }
+    }
+
+    function updateLiveTimer() {
+      const startObj = parseSpecialDateTime(state.specialDate);
+      const now = new Date();
+      const diffMs = Math.max(0, now - startObj);
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById('count-days').textContent = days;
+      document.getElementById('count-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('count-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('count-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    function renderCalendarAndCounter() {
+      renderCalendar();
+      updateLiveTimer();
+    }
+
+    function renderLetterAndMeta() {
+      const salutationEl = document.getElementById('letter-salutation');
+      const bodyEl = document.getElementById('letter-body');
+      const signatureEl = document.getElementById('letter-signature');
+      const endingEl = document.getElementById('ending-message');
+      const hintEl = document.getElementById('hint-code');
+
+      if (salutationEl) salutationEl.textContent = `Dearest ${state.recipient},`;
+      if (bodyEl) bodyEl.textContent = state.letterText;
+      if (signatureEl) signatureEl.textContent = state.sender;
+      if (endingEl) endingEl.textContent = state.endingText || `I love you, ${state.recipient}`;
+      if (hintEl) hintEl.textContent = state.passcode.join(' - ');
+    }
+
+    function renderAll() {
+      renderLetterAndMeta();
+      renderSongs();
+      renderCalendarAndCounter();
+      goToChapter(state.currentChapter);
+    }
+
+    // Customize Drawer Logic
+    function openCustomize() {
+      document.getElementById('input-recipient').value = state.recipient;
+      document.getElementById('input-sender').value = state.sender;
+      document.getElementById('input-passcode').value = state.passcode.join('');
+      document.getElementById('input-date').value = state.specialDate;
+      document.getElementById('input-letter').value = state.letterText;
+
+      const songsContainer = document.getElementById('custom-songs-fields');
+      songsContainer.innerHTML = '';
+      state.songs.forEach((song, idx) => {
+        const row = document.createElement('div');
+        row.className = 'space-y-2 p-2.5 rounded-xl bg-white/5 border border-white/10';
+        row.innerHTML = `
+          <div class="grid grid-cols-2 gap-2">
+            <input id="song-title-${idx}" type="text" value="${escapeHtml(song.title)}" placeholder="Song title" class="px-2.5 py-1.5 rounded-lg bg-black/30 border border-white/10 text-white focus:outline-none focus:border-rose-400" />
+            <input id="song-artist-${idx}" type="text" value="${escapeHtml(song.artist)}" placeholder="Artist" class="px-2.5 py-1.5 rounded-lg bg-black/30 border border-white/10 text-white focus:outline-none focus:border-rose-400" />
+          </div>
+          <input id="song-audio-${idx}" type="url" value="${escapeHtml(song.audioUrl || '')}" placeholder="Optional direct audio/MP3 URL" class="w-full px-2.5 py-1.5 rounded-lg bg-black/30 border border-white/10 text-white text-[11px] focus:outline-none focus:border-rose-400" />
+        `;
+        songsContainer.appendChild(row);
+      });
+
+      const backdrop = document.getElementById('customize-backdrop');
+      const drawer = document.getElementById('customize-drawer');
+      backdrop.classList.remove('hidden');
+      setTimeout(() => {
+        backdrop.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+      }, 10);
+    }
+
+    function closeCustomize() {
+      const backdrop = document.getElementById('customize-backdrop');
+      const drawer = document.getElementById('customize-drawer');
+      backdrop.classList.add('opacity-0');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    function saveCustomizations() {
+      const rec = document.getElementById('input-recipient').value.trim();
+      const snd = document.getElementById('input-sender').value.trim();
+      const code = document.getElementById('input-passcode').value.trim();
+      const dt = document.getElementById('input-date').value;
+      const ltr = document.getElementById('input-letter').value.trim();
+
+      if (rec) state.recipient = rec;
+      if (snd) state.sender = snd;
+      if (/^\d{3}$/.test(code)) {
+        state.passcode = code.split('');
+      }
+      if (dt) state.specialDate = dt;
+      if (ltr) state.letterText = ltr;
+
+      state.songs.forEach((s, idx) => {
+        const t = document.getElementById(`song-title-${idx}`)?.value.trim();
+        const a = document.getElementById(`song-artist-${idx}`)?.value.trim();
+        const u = document.getElementById(`song-audio-${idx}`)?.value.trim();
+        if (t && t !== s.title) {
+          s.title = t;
+          s.cover = buildStyledCoverSvg(t, a || s.artist);
+        }
+        if (a) s.artist = a;
+        s.audioUrl = u || '';
+      });
+
+      previewCache.clear();
+      coverCache.clear();
+      renderAll();
+      hydrateAllSongCovers();
+      closeCustomize();
+      showToast('Changes saved!');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        initBokeh();
+        renderAll();
+        hydrateAllSongCovers();
+      } catch (err) {
+        document.getElementById('envelope-screen')?.classList.add('hidden');
+        document.getElementById('main-experience')?.classList.remove('hidden');
+        goToChapter(0);
+      }
+      setInterval(updateLiveTimer, 1000);
+    });
+  </script>
+</body>
+</html>
